@@ -1,0 +1,11 @@
+flowchart LR
+    X["x"] --> N1["norm1"]
+    N1 --> ATT["self_attn<br>4 heads x 16<br>16,640"]
+    ATT --> ADD1(("+"))
+    X --> ADD1
+    ADD1 --> N2["norm2"]
+    N2 --> F1["linear1<br>64 to 128, GELU<br>8,320"]
+    F1 --> F2["linear2<br>128 to 64<br>8,256"]
+    F2 --> ADD2(("+"))
+    ADD1 --> ADD2
+    ADD2 --> Y["out"]

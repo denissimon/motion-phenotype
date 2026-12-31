@@ -1,2 +1,12 @@
 polars>=1.30,<2.0
-numpy>=1.26,<3.0
+# 2.0 is the first release with np.concat, which the pipeline uses.
+numpy>=2.0,<3.0
+torch>=2.5,<3.0
+
+# Stage 6 (inference console)
+fastapi>=0.165,<1.0
+uvicorn>=0.55
+
+# Development only (the test suite; httpx2 is what FastAPI's test client runs on)
+pytest>=8.0
+httpx2>=2.0

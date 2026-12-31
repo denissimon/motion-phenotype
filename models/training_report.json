@@ -1,0 +1,514 @@
+{
+  "run": "production",
+  "params": 101262,
+  "channels": [
+    "acceleration_x",
+    "acceleration_y",
+    "acceleration_z"
+  ],
+  "model_config": {
+    "input_features": 3,
+    "class_count": 6,
+    "max_sequence_length": 200,
+    "model_dimension": 64,
+    "attention_heads": 4,
+    "encoder_layers": 3,
+    "ffn_dimension": 128,
+    "dropout": 0.15,
+    "stats_fusion": true
+  },
+  "train_config": {
+    "seed": 7,
+    "batch_size": 64,
+    "max_epochs": 80,
+    "patience": 15,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.01,
+    "gradient_clip": 1.0,
+    "dropout": 0.15,
+    "label_smoothing": 0.05,
+    "baseline_learning_rate": 0.05,
+    "baseline_steps": 500
+  },
+  "best_epoch": 21,
+  "val_metrics": {
+    "accuracy": 0.8646,
+    "macro_f1": 0.8094,
+    "weighted_f1": 0.8643,
+    "log_loss": 0.6545,
+    "per_class": {
+      "Downstairs": {
+        "precision": 0.4973,
+        "recall": 0.5407,
+        "f1": 0.5181,
+        "support": 172
+      },
+      "Jogging": {
+        "precision": 0.9916,
+        "recall": 0.9875,
+        "f1": 0.9895,
+        "support": 479
+      },
+      "Sitting": {
+        "precision": 0.86,
+        "recall": 1.0,
+        "f1": 0.9247,
+        "support": 129
+      },
+      "Standing": {
+        "precision": 0.8447,
+        "recall": 0.8056,
+        "f1": 0.8246,
+        "support": 108
+      },
+      "Upstairs": {
+        "precision": 0.7527,
+        "recall": 0.6462,
+        "f1": 0.6954,
+        "support": 212
+      },
+      "Walking": {
+        "precision": 0.9036,
+        "recall": 0.9048,
+        "f1": 0.9042,
+        "support": 798
+      }
+    },
+    "confusion_matrix": [
+      [
+        93,
+        4,
+        0,
+        2,
+        20,
+        53
+      ],
+      [
+        0,
+        473,
+        0,
+        0,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        129,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        21,
+        87,
+        0,
+        0
+      ],
+      [
+        37,
+        0,
+        0,
+        14,
+        137,
+        24
+      ],
+      [
+        57,
+        0,
+        0,
+        0,
+        19,
+        722
+      ]
+    ]
+  },
+  "baseline_val_metrics": {
+    "accuracy": 0.8641,
+    "macro_f1": 0.8039,
+    "weighted_f1": 0.8618,
+    "log_loss": 0.4969,
+    "per_class": {
+      "Downstairs": {
+        "precision": 0.7377,
+        "recall": 0.5233,
+        "f1": 0.6122,
+        "support": 172
+      },
+      "Jogging": {
+        "precision": 1.0,
+        "recall": 0.9729,
+        "f1": 0.9862,
+        "support": 479
+      },
+      "Sitting": {
+        "precision": 0.8543,
+        "recall": 1.0,
+        "f1": 0.9214,
+        "support": 129
+      },
+      "Standing": {
+        "precision": 0.7909,
+        "recall": 0.8056,
+        "f1": 0.7982,
+        "support": 108
+      },
+      "Upstairs": {
+        "precision": 0.5721,
+        "recall": 0.6179,
+        "f1": 0.5941,
+        "support": 212
+      },
+      "Walking": {
+        "precision": 0.8988,
+        "recall": 0.9236,
+        "f1": 0.911,
+        "support": 798
+      }
+    },
+    "confusion_matrix": [
+      [
+        90,
+        0,
+        1,
+        7,
+        41,
+        33
+      ],
+      [
+        0,
+        466,
+        0,
+        0,
+        5,
+        8
+      ],
+      [
+        0,
+        0,
+        129,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        21,
+        87,
+        0,
+        0
+      ],
+      [
+        23,
+        0,
+        0,
+        16,
+        131,
+        42
+      ],
+      [
+        9,
+        0,
+        0,
+        0,
+        52,
+        737
+      ]
+    ]
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.562,
+      "val_macro_f1": 0.4383,
+      "val_accuracy": 0.5132,
+      "val_log_loss": 1.138,
+      "learning_rate": 0.0003
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.2235,
+      "val_macro_f1": 0.5824,
+      "val_accuracy": 0.715,
+      "val_log_loss": 0.8365,
+      "learning_rate": 0.0003
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.0789,
+      "val_macro_f1": 0.6116,
+      "val_accuracy": 0.7371,
+      "val_log_loss": 0.7637,
+      "learning_rate": 0.000299
+    },
+    {
+      "epoch": 4,
+      "train_loss": 1.0167,
+      "val_macro_f1": 0.6388,
+      "val_accuracy": 0.7729,
+      "val_log_loss": 0.6594,
+      "learning_rate": 0.000298
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.9529,
+      "val_macro_f1": 0.6217,
+      "val_accuracy": 0.7687,
+      "val_log_loss": 0.6468,
+      "learning_rate": 0.000297
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.9052,
+      "val_macro_f1": 0.7003,
+      "val_accuracy": 0.7945,
+      "val_log_loss": 0.6352,
+      "learning_rate": 0.000296
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.8512,
+      "val_macro_f1": 0.6735,
+      "val_accuracy": 0.8109,
+      "val_log_loss": 0.5862,
+      "learning_rate": 0.000295
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.8178,
+      "val_macro_f1": 0.7077,
+      "val_accuracy": 0.8246,
+      "val_log_loss": 0.5964,
+      "learning_rate": 0.000293
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.7775,
+      "val_macro_f1": 0.6974,
+      "val_accuracy": 0.8135,
+      "val_log_loss": 0.597,
+      "learning_rate": 0.000291
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.7552,
+      "val_macro_f1": 0.7611,
+      "val_accuracy": 0.8404,
+      "val_log_loss": 0.6382,
+      "learning_rate": 0.000289
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.7349,
+      "val_macro_f1": 0.7904,
+      "val_accuracy": 0.8583,
+      "val_log_loss": 0.6026,
+      "learning_rate": 0.000287
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.7178,
+      "val_macro_f1": 0.7645,
+      "val_accuracy": 0.8435,
+      "val_log_loss": 0.6066,
+      "learning_rate": 0.000284
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.6905,
+      "val_macro_f1": 0.7752,
+      "val_accuracy": 0.8504,
+      "val_log_loss": 0.6099,
+      "learning_rate": 0.000282
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.6692,
+      "val_macro_f1": 0.7896,
+      "val_accuracy": 0.8604,
+      "val_log_loss": 0.6261,
+      "learning_rate": 0.000279
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.6609,
+      "val_macro_f1": 0.7884,
+      "val_accuracy": 0.8535,
+      "val_log_loss": 0.5747,
+      "learning_rate": 0.000276
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.6508,
+      "val_macro_f1": 0.7801,
+      "val_accuracy": 0.8562,
+      "val_log_loss": 0.6606,
+      "learning_rate": 0.000272
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.6379,
+      "val_macro_f1": 0.7904,
+      "val_accuracy": 0.853,
+      "val_log_loss": 0.6598,
+      "learning_rate": 0.000269
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.6203,
+      "val_macro_f1": 0.7884,
+      "val_accuracy": 0.8604,
+      "val_log_loss": 0.6379,
+      "learning_rate": 0.000265
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.6019,
+      "val_macro_f1": 0.787,
+      "val_accuracy": 0.8535,
+      "val_log_loss": 0.6592,
+      "learning_rate": 0.000261
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.597,
+      "val_macro_f1": 0.7906,
+      "val_accuracy": 0.8541,
+      "val_log_loss": 0.6884,
+      "learning_rate": 0.000258
+    },
+    {
+      "epoch": 21,
+      "train_loss": 0.5965,
+      "val_macro_f1": 0.8094,
+      "val_accuracy": 0.8646,
+      "val_log_loss": 0.6545,
+      "learning_rate": 0.000253
+    },
+    {
+      "epoch": 22,
+      "train_loss": 0.5821,
+      "val_macro_f1": 0.805,
+      "val_accuracy": 0.8651,
+      "val_log_loss": 0.6567,
+      "learning_rate": 0.000249
+    },
+    {
+      "epoch": 23,
+      "train_loss": 0.5787,
+      "val_macro_f1": 0.8079,
+      "val_accuracy": 0.8656,
+      "val_log_loss": 0.6226,
+      "learning_rate": 0.000245
+    },
+    {
+      "epoch": 24,
+      "train_loss": 0.5713,
+      "val_macro_f1": 0.7845,
+      "val_accuracy": 0.8551,
+      "val_log_loss": 0.6921,
+      "learning_rate": 0.00024
+    },
+    {
+      "epoch": 25,
+      "train_loss": 0.5646,
+      "val_macro_f1": 0.7883,
+      "val_accuracy": 0.8588,
+      "val_log_loss": 0.6622,
+      "learning_rate": 0.000236
+    },
+    {
+      "epoch": 26,
+      "train_loss": 0.563,
+      "val_macro_f1": 0.7957,
+      "val_accuracy": 0.8577,
+      "val_log_loss": 0.7007,
+      "learning_rate": 0.000231
+    },
+    {
+      "epoch": 27,
+      "train_loss": 0.5585,
+      "val_macro_f1": 0.7863,
+      "val_accuracy": 0.8541,
+      "val_log_loss": 0.6823,
+      "learning_rate": 0.000226
+    },
+    {
+      "epoch": 28,
+      "train_loss": 0.5464,
+      "val_macro_f1": 0.7835,
+      "val_accuracy": 0.8535,
+      "val_log_loss": 0.6942,
+      "learning_rate": 0.000221
+    },
+    {
+      "epoch": 29,
+      "train_loss": 0.5459,
+      "val_macro_f1": 0.7892,
+      "val_accuracy": 0.8498,
+      "val_log_loss": 0.7057,
+      "learning_rate": 0.000216
+    },
+    {
+      "epoch": 30,
+      "train_loss": 0.5358,
+      "val_macro_f1": 0.7999,
+      "val_accuracy": 0.8593,
+      "val_log_loss": 0.672,
+      "learning_rate": 0.00021
+    },
+    {
+      "epoch": 31,
+      "train_loss": 0.5373,
+      "val_macro_f1": 0.7872,
+      "val_accuracy": 0.8477,
+      "val_log_loss": 0.6693,
+      "learning_rate": 0.000205
+    },
+    {
+      "epoch": 32,
+      "train_loss": 0.5362,
+      "val_macro_f1": 0.7943,
+      "val_accuracy": 0.8525,
+      "val_log_loss": 0.7188,
+      "learning_rate": 0.0002
+    },
+    {
+      "epoch": 33,
+      "train_loss": 0.5286,
+      "val_macro_f1": 0.7848,
+      "val_accuracy": 0.8493,
+      "val_log_loss": 0.7051,
+      "learning_rate": 0.000194
+    },
+    {
+      "epoch": 34,
+      "train_loss": 0.5365,
+      "val_macro_f1": 0.7971,
+      "val_accuracy": 0.8625,
+      "val_log_loss": 0.6538,
+      "learning_rate": 0.000189
+    },
+    {
+      "epoch": 35,
+      "train_loss": 0.5215,
+      "val_macro_f1": 0.7733,
+      "val_accuracy": 0.8367,
+      "val_log_loss": 0.7084,
+      "learning_rate": 0.000183
+    },
+    {
+      "epoch": 36,
+      "train_loss": 0.5283,
+      "val_macro_f1": 0.7929,
+      "val_accuracy": 0.8588,
+      "val_log_loss": 0.6558,
+      "learning_rate": 0.000178
+    }
+  ],
+  "provenance": "Weights from the training run recorded in models/training_report.json, transplanted unchanged into the production checkpoint format and re-verified through src/model.py to reproduce the reported validation macro-F1.",
+  "generated_at_utc": "2026-09-08T15:16:09+00:00"
+}

@@ -1,0 +1,25 @@
+flowchart TB
+    IN["input window<br>batch x 200 x 3<br>z-scored with train-only values"]
+
+    IN --> PROJ["input_projection<br>Linear 3 to 64<br>256 params"]
+    PROJ --> PE["positional_encoding<br>sinusoidal buffer<br>0 params"]
+    PE --> DO["embedding_dropout<br>0 params"]
+    DO --> L0
+
+    subgraph ENC["encoder · 3 layers + closing norm · 100,544 params"]
+        direction TB
+        L0["TransformerEncoderLayer 0<br>33,472"]
+        L1["TransformerEncoderLayer 1<br>33,472"]
+        L2["TransformerEncoderLayer 2<br>33,472"]
+        LN["encoder.norm<br>LayerNorm 64<br>128"]
+        L0 --> L1 --> L2 --> LN
+    end
+
+    LN --> POOL["mean-pool over time<br>batch x 64<br>learned summary"]
+    IN --> ST["window_stats<br>mean / std / min / max per axis<br>batch x 12<br>fixed summary, no parameters"]
+    ST --> STD["standardize<br>stats_mean, stats_std buffers"]
+
+    POOL --> CAT["concat<br>batch x 76"]
+    STD --> CAT
+    CAT --> HEAD["head<br>Dropout + Linear 76 to 6<br>462 params"]
+    HEAD --> OUT["logits<br>batch x 6"]

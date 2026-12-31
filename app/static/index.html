@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>motion-phenotype console</title>
+  <link rel="stylesheet" href="/static/console.css">
+</head>
+<body>
+  <header>
+    <h1>Activity console</h1>
+    <p class="secondary">
+      Six people the model never saw in training. Each recording is read in 10-second windows, a new one every 5 seconds.
+    </p>
+    <p class="secondary" id="model-card"></p>
+  </header>
+
+  <main>
+    <div class="filters">
+      <label for="subject">Held-out subject</label>
+      <select id="subject"></select>
+      <span class="secondary" id="subject-summary"></span>
+    </div>
+
+    <figure class="card">
+      <figcaption>
+        <h2>Activity timeline</h2>
+        <ul class="legend">
+          <li><span class="key model"></span>predicted by the model</li>
+          <li><span class="key recorded"></span>true label, recorded with the data</li>
+        </ul>
+      </figcaption>
+      <div class="chart">
+        <svg id="timeline" tabindex="0" role="img"
+             aria-label="Predicted and true activity for every window of the recording"></svg>
+        <div class="tooltip" id="timeline-tooltip" hidden></div>
+      </div>
+      <p class="secondary note">
+        A blue mark outside a grey band indicates a window where the prediction disagrees with the label. Pauses in the recording are closed up. Click a window, or use the left and right arrow keys, to inspect it below.
+      </p>
+      <details>
+        <summary>Every window as a table</summary>
+        <div class="scroll">
+          <table id="window-table">
+            <thead>
+              <tr><th>Time</th><th>Predicted</th><th>Confidence</th><th>True</th><th></th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
+    </figure>
+
+    <div class="columns">
+      <figure class="card">
+        <figcaption>
+          <h2>Time and bouts per activity</h2>
+          <p class="secondary">Time in minutes:seconds. A bout is one uninterrupted stretch.</p>
+        </figcaption>
+        <table id="activity-table">
+          <thead>
+            <tr>
+              <th>Activity</th><th>Predicted time</th><th>True time</th>
+              <th>Predicted bouts</th><th>True bouts</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </figure>
+
+      <figure class="card">
+        <figcaption>
+          <h2>Selected window</h2>
+          <p class="secondary" id="window-summary"></p>
+        </figcaption>
+        <h3>Class probabilities</h3>
+        <div id="probabilities"></div>
+        <h3>Raw signal, m/s² over the window's 10 seconds</h3>
+        <div class="chart">
+          <svg id="signal" role="img"
+               aria-label="Acceleration along x, y and z during the selected window"></svg>
+          <div class="tooltip" id="signal-tooltip" hidden></div>
+        </div>
+      </figure>
+    </div>
+  </main>
+
+  <script src="/static/console.js"></script>
+</body>
+</html>

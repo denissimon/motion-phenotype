@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+title: "Motion-Phenotype: Transformer-Based Human Activity Recognition Core for Remote Patient Monitoring"
+message: "If you use this project or its code, please cite it using the metadata from this file."
+type: software
+authors:
+  - family-names: Simon
+    given-names: Denis
+    orcid: https://orcid.org/0009-0008-0886-7991
+repository-code: https://github.com/denissimon/motion-phenotype
+abstract: >-
+  An open-source, Transformer-based human activity recognition (HAR) core for 
+  remote patient monitoring. Built with PyTorch, Polars, and FastAPI, this 
+  research prototype implements an end-to-end pipeline covering raw accelerometer 
+  data ingestion, sliding-window segmentation, encoder-only Transformer sequence 
+  modeling, subject-wise validation on WISDM v1.1, bout-level aggregation, 
+  and a serving layer with an inference console.
+keywords:
+  - human-activity-recognition
+  - har
+  - remote-patient-monitoring
+  - digital-phenotyping
+  - physical-rehabilitation
+  - clinical-decision-support
+  - cds
+  - healthcare
+  - deep-learning
+  - data-engineering
+  - transformer
+  - pytorch
+  - time-series
+  - wearable-sensors
+  - accelerometer
+  - polars
+  - fastapi
+license: MIT
+version: 1.0.0
+date-released: 2026-12-31
